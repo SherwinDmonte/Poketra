@@ -293,7 +293,7 @@ Edit `server/.env`:
 
 ```dotenv
 PORT=5000
-MONGODB_URI=mongodb+srv://USER:PASSWORD@CLUSTER.mongodb.net/poketra
+MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-host>/poketra
 JWT_SECRET=replace-this-with-at-least-32-random-characters
 JWT_EXPIRES_IN=7d
 ```

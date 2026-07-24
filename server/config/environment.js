@@ -15,7 +15,8 @@ function validateEnvironment(env = process.env) {
 
   if (
     mongoUri.includes('cluster.example.mongodb.net') ||
-    mongoUri.includes('username:password@')
+    mongoUri.includes('username:password@') ||
+    /[<>]/.test(mongoUri)
   ) {
     errors.push('MONGODB_URI still contains the example credentials');
   }

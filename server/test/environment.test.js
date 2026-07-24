@@ -5,7 +5,7 @@ const {
 } = require('../config/environment');
 
 const validEnvironment = Object.freeze({
-  MONGODB_URI: 'mongodb+srv://trainer:secret@cluster.mongodb.net/poketra',
+  MONGODB_URI: 'mongodb://127.0.0.1:27017/poketra_test',
   JWT_SECRET: 'a-secure-development-secret-with-32-characters',
   JWT_EXPIRES_IN: '7d',
   PORT: '5000',
@@ -23,8 +23,7 @@ test('missing or placeholder credentials fail before startup', () => {
     () =>
       validateEnvironment({
         ...validEnvironment,
-        MONGODB_URI:
-          'mongodb+srv://username:password@cluster.example.mongodb.net/poketra',
+        MONGODB_URI: 'mongodb+srv://cluster.example.mongodb.net/poketra',
         JWT_SECRET: 'replace-with-a-long-random-secret',
       }),
     /Invalid server configuration/,
